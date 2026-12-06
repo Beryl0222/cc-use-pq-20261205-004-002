@@ -1,10 +1,13 @@
 import { readCorpus,type Corpus } from './corpus.js';
+import { readCitationLink, readSourceRecord, type CitationLink, type SourceRecord } from './ledger.js';
 import { hash,id,InputError,int,keys,list,obj,one,sha,text } from './validate.js';
 
 type Update =
   | { kind:'replace_text'; interview:string; turn:string; start:number; end:number; before:string; after:string }
   | { kind:'access'; interview:string; from:'public'|'internal'; to:'public'|'internal' }
-  | { kind:'alias'; entity:string; from:string; to:string };
+  | { kind:'alias'; entity:string; from:string; to:string }
+  | { kind:'add_source'; source:SourceRecord }
+  | { kind:'add_citation'; citation:CitationLink };
 
 interface Request {
   base: string;
@@ -36,6 +39,12 @@ function readUpdate(value: unknown): Update {
       return {
         kind:row.kind,entity:id(row.entity,'实体'),from:text(row.from,80,'原别名'),to:text(row.to,80,'新别名'),
       };
+    case 'add_source':
+      keys(row,['kind','source'],'出处登记');
+      return { kind:row.kind, source:readSourceRecord(row.source) };
+    case 'add_citation':
+      keys(row,['kind','citation'],'引述补齐');
+      return { kind:row.kind, citation:readCitationLink(row.citation) };
     default:
       throw new InputError('update','不支持的资料变更类型');
   }
@@ -80,6 +89,7 @@ export function corpusInput(value: Corpus) {
   return {
     schema:value.schema,archive:value.archive,entities:value.entities,
     interviews:value.interviews,minimumWitnesses:value.minimumWitnesses,
+    sources:value.sources,citations:value.citations,
   };
 }
 
@@ -91,6 +101,8 @@ export function revise(corpus: Corpus,input: unknown) {
   const result=structuredClone(corpus);
   const documents=new Map(result.interviews.map(row=>[row.id,row]));
   const entities=new Map(result.entities.map(row=>[row.id,row]));
+  const sources=new Map(result.sources.map(row=>[row.id,row]));
+  const citations=new Map(result.citations.map(row=>[row.id,row]));
   const textUpdates=new Map<string,Extract<Update,{kind:'replace_text'}>[]>();
   const otherKeys=new Set<string>();
   for (const row of request.updates) {
@@ -101,7 +113,10 @@ export function revise(corpus: Corpus,input: unknown) {
       textUpdates.set(key,entries);
       continue;
     }
-    const key=row.kind==='access' ? 's:'+row.interview : 'a:'+row.entity+':'+row.from;
+    const key=row.kind==='access' ? 's:'+row.interview
+      : row.kind==='alias' ? 'a:'+row.entity+':'+row.from
+      : row.kind==='add_source' ? 'src:'+row.source.id
+      : 'cit:'+row.citation.id;
     if (otherKeys.has(key)) {
       throw new InputError('duplicate','请求重复改动同一条目');
     }
@@ -112,13 +127,25 @@ export function revise(corpus: Corpus,input: unknown) {
         throw new InputError('patch_stale','原访谈范围已变化');
       }
       item.access=row.to;
-    } else {
+    } else if (row.kind==='alias') {
       const item=entities.get(row.entity);
       const index=item?.aliases.indexOf(row.from) ?? -1;
       if (!item || index<0 || row.from===row.to) {
         throw new InputError('patch_stale','原实体别名已变化');
       }
       item.aliases[index]=row.to;
+    } else if (row.kind==='add_source') {
+      if (sources.has(row.source.id)) {
+        throw new InputError('duplicate','出处编号已存在 '+row.source.id);
+      }
+      result.sources.push(row.source);
+      sources.set(row.source.id,row.source);
+    } else {
+      if (citations.has(row.citation.id)) {
+        throw new InputError('duplicate','引述编号已存在 '+row.citation.id);
+      }
+      result.citations.push(row.citation);
+      citations.set(row.citation.id,row.citation);
     }
   }
   for (const entries of textUpdates.values()) {

@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "archive": "gongdu-close-history",
+  "minimumWitnesses": 2,
+  "entities": [
+    {
+      "id": "school",
+      "label": "望桥工读学校",
+      "kind": "organization",
+      "aliases": [
+        "工读学校",
+        "望桥工读",
+        "学校"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nl-2005-3",
+      "kind": "newsletter",
+      "title": "《望桥校友通讯》2005年第3期（总第18期）",
+      "author": "望桥工读学校校友通讯编辑部",
+      "year": 2005,
+      "access": "public",
+      "locator": {
+        "kind": "issue",
+        "value": "2005年第3期（总第18期）第12页《校史补正》栏",
+        "label": "县档案馆公开阅览架 B-17；扫描件 https://archive.example.cn/gongdu/nl-2005-03"
+      },
+      "text": "《望桥校友通讯》2005年第3期（总第18期）第12页《校史补正》：有王家长来信回忆，望桥工读学校2003年停办。经核对校史档案与赵老师访谈，我校实为2001年秋季停办，王家长所记年份有误。",
+      "firsthand": false,
+      "note": "公开校友通讯；期号、页码与链接构成公共范围内可追的具体出处。该期此栏意在反驳王家长的年份记忆。"
+    },
+    {
+      "id": "parent-wang-memory",
+      "kind": "memory",
+      "title": "王家长2004年来信：停办年份回忆",
+      "author": "王某某（学生家长）",
+      "year": 2004,
+      "access": "internal",
+      "note": "原始来信存校史档案内部卷，未公开；工作台仅经校友通讯的反驳性转引知悉其说法。",
+      "firsthand": false
+    },
+    {
+      "id": "draft-yixie",
+      "kind": "article",
+      "title": "《望桥工读学校停办史》译写稿（征求意见稿）",
+      "author": "校史编写组",
+      "year": 2026,
+      "access": "internal",
+      "text": "赵老师访谈（原始录音 tape-zhao-2025）：望桥工读学校2001年停办。校友通讯2005年第3期转引王家长回忆：望桥工读学校2003年停办；该期同时更正为2001年。",
+      "firsthand": false,
+      "note": "内部译写稿；曾把通讯反驳栏中转引的家长句子抽出来当成通讯的结论。"
+    }
+  ],
+  "interviews": [
+    {
+      "id": "i-zhao",
+      "contributor": "zhao",
+      "recordGroup": "tape-zhao-2025",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "q1",
+          "role": "interviewer",
+          "text": "赵老师，您记得望桥工读学校是哪一年停办的吗？"
+        },
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "我一九八八年进校当教员。望桥工读学校2001年停办。那年秋天，师生全部撤到教育局安排的校区。"
+        }
+      ]
+    },
+    {
+      "id": "i-zhao-copy",
+      "contributor": "zhao",
+      "recordGroup": "copy-zhao-2025",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "望桥工读学校二〇〇一年停办。"
+        }
+      ]
+    },
+    {
+      "id": "i-li",
+      "contributor": "li",
+      "recordGroup": "tape-li-2025",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "我不是教职员工，具体年份记不真切。校友通讯上说望桥工读学校2003年停办。我就一直记成2003年。"
+        }
+      ]
+    },
+    {
+      "id": "i-chen",
+      "contributor": "chen",
+      "recordGroup": "tape-chen-2025",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "望桥工读学校2003年停办。这话出自《望桥校友通讯》2005年第3期，总第18期，第12页，好几个校友都看过。"
+        }
+      ]
+    },
+    {
+      "id": "i-gu",
+      "contributor": "gu",
+      "recordGroup": "tape-gu-2025",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "后来核对材料才弄清楚。2005年第3期校友通讯是在反驳王家长的记忆。王家长说望桥工读学校2003年停办。通讯指出学校2001年已经停办。译写稿把通讯转引的家长那句话当成了通讯的结论。那句话没有亲历者支持。赵老师的访谈是直接经历。"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "cit-li-newsletter",
+      "at": {
+        "kind": "interview",
+        "interview": "i-li",
+        "turn": "t1",
+        "start": 17,
+        "end": 36
+      },
+      "quote": "校友通讯上说望桥工读学校2003年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2003,
+        "hi": 2003
+      },
+      "stance": "reported",
+      "origin": {
+        "kind": "record",
+        "id": "nl-2005-3"
+      },
+      "match": "probable",
+      "basis": "李校友只说“校友通讯上”，未给刊名期号；引句与 nl-2005-3 转引的家长句近似，不能排除其他期次，故同一出处仅为可能。",
+      "root": {
+        "id": "parent-wang-memory",
+        "label": "王家长的停办年份回忆（2004年来信，肯定2003年）",
+        "firsthand": false,
+        "access": "internal",
+        "proposer": "王家长",
+        "stance": "affirmed"
+      }
+    },
+    {
+      "id": "cit-chen-newsletter",
+      "at": {
+        "kind": "interview",
+        "interview": "i-chen",
+        "turn": "t1",
+        "start": 0,
+        "end": 13
+      },
+      "quote": "望桥工读学校2003年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2003,
+        "hi": 2003
+      },
+      "stance": "reported",
+      "origin": {
+        "kind": "record",
+        "id": "nl-2005-3"
+      },
+      "match": "certain",
+      "basis": "陈校友明确给出刊名、2005年第3期、总第18期、第12页；引句与该期《校史补正》转引的家长原句逐字一致。",
+      "root": {
+        "id": "parent-wang-memory",
+        "label": "王家长的停办年份回忆（2004年来信，肯定2003年）",
+        "firsthand": false,
+        "access": "internal",
+        "proposer": "王家长",
+        "stance": "affirmed"
+      }
+    },
+    {
+      "id": "cit-gu-parent",
+      "at": {
+        "kind": "interview",
+        "interview": "i-gu",
+        "turn": "t1",
+        "start": 34,
+        "end": 51
+      },
+      "quote": "王家长说望桥工读学校2003年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2003,
+        "hi": 2003
+      },
+      "stance": "reported",
+      "origin": {
+        "kind": "record",
+        "id": "parent-wang-memory"
+      },
+      "match": "certain",
+      "basis": "顾整理者明确指认王家长2004年来信，并与通讯反驳栏的转引互相印证，身份确定。",
+      "root": {
+        "id": "parent-wang-memory",
+        "label": "王家长的停办年份回忆（2004年来信，肯定2003年）",
+        "firsthand": false,
+        "access": "internal",
+        "proposer": "王家长",
+        "stance": "affirmed"
+      }
+    },
+    {
+      "id": "cit-gu-nl-2001",
+      "at": {
+        "kind": "interview",
+        "interview": "i-gu",
+        "turn": "t1",
+        "start": 52,
+        "end": 67
+      },
+      "quote": "通讯指出学校2001年已经停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2001,
+        "hi": 2001
+      },
+      "stance": "reported",
+      "origin": {
+        "kind": "record",
+        "id": "nl-2005-3"
+      },
+      "match": "certain",
+      "basis": "对应 nl-2005-3《校史补正》更正句“我校实为2001年秋季停办”。",
+      "root": {
+        "id": "nl-2005-3",
+        "label": "校友通讯编辑部的校史更正（汇编来源，非亲历）",
+        "firsthand": false,
+        "access": "public",
+        "proposer": "校友通讯编辑部",
+        "stance": "affirmed"
+      }
+    },
+    {
+      "id": "cit-nl-parent-rebuttal",
+      "at": {
+        "kind": "record",
+        "record": "nl-2005-3",
+        "start": 43,
+        "end": 56
+      },
+      "quote": "望桥工读学校2003年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2003,
+        "hi": 2003
+      },
+      "stance": "negated",
+      "rebuttal": true,
+      "origin": {
+        "kind": "record",
+        "id": "parent-wang-memory"
+      },
+      "match": "certain",
+      "basis": "通讯原文写明“有王家长来信回忆”，同段以“王家长所记年份有误”反驳；引用者否认原说法，并非原作者撤回。",
+      "root": {
+        "id": "parent-wang-memory",
+        "label": "王家长的停办年份回忆（2004年来信，肯定2003年）",
+        "firsthand": false,
+        "access": "internal",
+        "proposer": "王家长",
+        "stance": "affirmed"
+      }
+    },
+    {
+      "id": "cit-nl-zhao-2001",
+      "at": {
+        "kind": "record",
+        "record": "nl-2005-3",
+        "start": 71,
+        "end": 84
+      },
+      "quote": "我校实为2001年秋季停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2001,
+        "hi": 2001
+      },
+      "stance": "affirmed",
+      "origin": {
+        "kind": "interview",
+        "id": "i-zhao"
+      },
+      "match": "certain",
+      "basis": "通讯明言“经核对校史档案与赵老师访谈”，更正年份与 i-zhao/t1 原句一致；它转引的仍是同一份原始访谈。"
+    },
+    {
+      "id": "cit-draft-zhao-2001",
+      "at": {
+        "kind": "record",
+        "record": "draft-yixie",
+        "start": 27,
+        "end": 40
+      },
+      "quote": "望桥工读学校2001年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2001,
+        "hi": 2001
+      },
+      "stance": "affirmed",
+      "origin": {
+        "kind": "interview",
+        "id": "i-zhao"
+      },
+      "match": "certain",
+      "basis": "译写稿注明出自原始录音 tape-zhao-2025，与 i-zhao/t1 逐字一致；同一份原始访谈在多份材料中重复。"
+    },
+    {
+      "id": "cit-draft-parent-2003",
+      "at": {
+        "kind": "record",
+        "record": "draft-yixie",
+        "start": 61,
+        "end": 74
+      },
+      "quote": "望桥工读学校2003年停办",
+      "subject": "school",
+      "relation": "close",
+      "when": {
+        "lo": 2003,
+        "hi": 2003
+      },
+      "stance": "reported",
+      "origin": {
+        "kind": "record",
+        "id": "parent-wang-memory"
+      },
+      "match": "certain",
+      "basis": "译写稿明示“转引王家长回忆”；锚点与内部译写稿原文逐字一致，但终点原始材料不公开。",
+      "root": {
+        "id": "parent-wang-memory",
+        "label": "王家长的停办年份回忆（2004年来信，肯定2003年）",
+        "firsthand": false,
+        "access": "internal",
+        "proposer": "王家长",
+        "stance": "affirmed"
+      }
+    }
+  ]
+}

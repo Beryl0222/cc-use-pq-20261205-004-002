@@ -10,6 +10,7 @@ import { extract } from './nlp/extract.js';
 import { coverage } from './nlp/coverage.js';
 import { search } from './nlp/search.js';
 import { events } from './chronicle/events.js';
+import { citationReport } from './chronicle/citations.js';
 import { readDecisions } from './desk/decision.js';
 import { buildEdition,readRequest } from './desk/edition.js';
 import { worklist } from './desk/worklist.js';
@@ -24,6 +25,7 @@ const help=[
   '  node dist/cli.js coverage CORPUS.json',
   '  node dist/cli.js dossier CORPUS.json FILTER.json',
   '  node dist/cli.js provenance CORPUS.json FILTER.json',
+  '  node dist/cli.js citations CORPUS.json FILTER.json',
   '  node dist/cli.js preview CORPUS.json JOURNAL EDITION.json',
   '  node dist/cli.js concordance CORPUS.json FILTER.json',
   '  node dist/cli.js fingerprint CORPUS.json',
@@ -42,7 +44,7 @@ function run(args: string[]): unknown {
   if (command==='verify' && (args.length===2 || args.length===3)) {
     return verify(first!,second);
   }
-  const sizes={analyze:2,coverage:2,dossier:3,provenance:3,preview:4,concordance:3,fingerprint:2,revise:3,search:3,worklist:4,decision:4,status:3,compare:4,issue:5};
+  const sizes={analyze:2,coverage:2,dossier:3,provenance:3,citations:3,preview:4,concordance:3,fingerprint:2,revise:3,search:3,worklist:4,decision:4,status:3,compare:4,issue:5};
   const op=command as keyof typeof sizes;
   if (!Object.hasOwn(sizes,op) || args.length!==sizes[op]) {
     throw new InputError('usage',help);
@@ -51,7 +53,18 @@ function run(args: string[]): unknown {
   switch (op) {
     case 'analyze': {
       const parsed=extract(corpus);
-      return {archive:corpus.archive,events:events(corpus,parsed),issues:parsed.issues};
+      const found=events(corpus,parsed);
+      const review=citationReport(corpus,{});
+      const citationReview=review.reviews.map(item=>({
+        event:item.event,
+        verdict:item.verdict,
+        supportedDate:item.supportedDate,
+        naiveStatus:item.naive.status,
+        firsthand:new Set(item.bands.flatMap(band=>band.firsthand.map(root=>root.key))).size,
+        publicFirsthand:item.public.firsthand,
+        reasons:item.reasons.map(reason=>({code:reason.code,level:reason.level,message:reason.message})),
+      }));
+      return {archive:corpus.archive,events:found,issues:parsed.issues,citationReview};
     }
     case 'fingerprint':
       return {archive:corpus.archive,sha256:sha(corpus)};
@@ -59,6 +72,8 @@ function run(args: string[]): unknown {
       return revise(corpus,load(second!));
     case 'provenance':
       return provenance(corpus,load(second!));
+    case 'citations':
+      return citationReport(corpus,load(second!));
     case 'preview':
       return preview(corpus,new Journal(second!,corpus).load().decisions,readRequest(load(third!),corpus));
     case 'dossier':

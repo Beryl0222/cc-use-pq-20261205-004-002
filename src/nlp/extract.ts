@@ -73,7 +73,10 @@ function precedingDate(dates: DateHit[], verb: Action, from: number, until: numb
 }
 
 export function stance(prefix: string, suffix: string): Stance {
-  if (/听说|据说|转述|别人说|reported|allegedly/iu.test(prefix)) {
+  if (/听说|据说|转述|别人说|转引|引用|reported|allegedly/iu.test(prefix)
+      || /(?:校友)?通讯[^。！？；;]{0,24}?(?:上说|上写|中写|里写|写道|写着|记载|称|说|指出|反驳|纠正|说明)/iu.test(prefix)
+      || /(?:家长|来信|回忆|前人|老校友)[^。！？；;]{0,12}?(?:说|称|回忆|指出)/iu.test(prefix)
+      || /据[^。！？；;]{0,16}?(?:通讯|校刊|简报|报道|文章|材料|来信|回忆)/iu.test(prefix)) {
     return 'reported';
   }
   if (/记不清|不确定|可能|大概|也许|perhaps/iu.test(prefix + suffix)) {

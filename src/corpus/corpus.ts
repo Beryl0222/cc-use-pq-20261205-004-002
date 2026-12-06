@@ -1,4 +1,5 @@
 import { id, InputError, int, keys, list, obj, one, text, unique } from './validate.js';
+import { readCitationLink, readSourceRecord, verifyLedger, type CitationLink, type SourceRecord } from './ledger.js';
 
 export type Access = 'public' | 'internal';
 export type Relation = 'open' | 'move' | 'close' | 'rename' | 'merge';
@@ -27,6 +28,8 @@ export interface Corpus {
   entities: Entity[];
   interviews: Interview[];
   minimumWitnesses: number;
+  sources: SourceRecord[];
+  citations: CitationLink[];
 }
 
 function interview(value: unknown): Interview {
@@ -68,23 +71,29 @@ function entity(value: unknown): Entity {
 
 export function readCorpus(value: unknown): Corpus {
   const row = obj(value, '资料');
-  keys(row, ['schema','archive','entities','interviews','minimumWitnesses'], '资料');
+  keys(row, ['schema', 'archive', 'entities', 'interviews', 'minimumWitnesses', 'sources', 'citations'], '资料');
   if (row.schema !== 1) {
     throw new InputError('schema', '不支持此资料版本');
   }
   const entities = list(row.entities, 1, 150, '实体').map(entity);
   const interviews = list(row.interviews, 1, 80, '访谈').map(interview);
+  const sources = row.sources === undefined ? [] : list(row.sources, 0, 500, '出处').map(readSourceRecord);
+  const citations = row.citations === undefined ? [] : list(row.citations, 0, 2000, '引述').map(readCitationLink);
   unique(entities, value => value.id, '实体');
   unique(interviews, value => value.id, '访谈');
   const total = interviews.reduce((n, item) => n + item.turns.reduce((m, turn) => m + turn.text.length,0),0);
   if (total > 2200000) {
     throw new InputError('corpus_size','转写总长度超出处理范围');
   }
-  return {
+  const corpus: Corpus = {
     schema: 1,
     archive: id(row.archive,'项目名'),
     entities,
     interviews,
     minimumWitnesses: int(row.minimumWitnesses ?? 2,2,6,'最少独立见证数'),
+    sources,
+    citations,
   };
+  verifyLedger(corpus);
+  return corpus;
 }

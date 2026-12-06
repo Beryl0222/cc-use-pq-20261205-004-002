@@ -2,6 +2,7 @@ import type { Corpus } from '../corpus/corpus.js';
 import { sha } from '../corpus/validate.js';
 import { events, type Event } from '../chronicle/events.js';
 import { extract } from '../nlp/extract.js';
+import { citationChanges, type ReviewChange } from '../chronicle/citations.js';
 import { inspectDecisions, type Decision } from './decision.js';
 
 interface Change {
@@ -41,5 +42,6 @@ export function compareCorpora(before: Corpus, after: Corpus, choices: Decision[
       removed:[...previous].filter(id=>!current.has(id)).sort(),
     });
   }
-  return {archive:after.archive,changes,decisions:inspectDecisions(right,choices)};
+  const reviewChanges: ReviewChange[] = citationChanges(before, after);
+  return {archive:after.archive,changes,reviewChanges,decisions:inspectDecisions(right,choices)};
 }
